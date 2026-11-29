@@ -1,0 +1,25 @@
+/* 傾き・帯状の反射・開封の受け渡しだけを制御。画像の色調と中心輝度は変えません。 */
+.card__surface{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--card-scale,1));transition:transform var(--dur-ui) var(--ease)}
+.card.is-active .card__surface{transition-duration:90ms;will-change:transform}
+.card__shadow{transition:opacity var(--dur-ui) var(--ease)}
+.card__picture::after{transition:opacity var(--dur-ui) var(--ease),background-position 90ms linear}
+.card__picture:not(.is-loaded):not(.is-error)::before{animation:paper-shimmer 1.8s ease-in-out infinite}
+@keyframes paper-shimmer{from{background-position:120% 50%}to{background-position:-120% 50%}}
+.card__sparkle{animation:corner-twinkle 2.4s ease-in-out infinite alternate}.card__sparkle--b{animation-delay:.8s}.card__sparkle--c{animation-delay:1.6s}
+@keyframes corner-twinkle{0%{opacity:.22;transform:scale(.82)}100%{opacity:.85;transform:scale(1.09)}}
+.detail.is-hidden{visibility:hidden;pointer-events:none}
+.detail.is-entering{opacity:0;transform:translateY(8px)}.detail.is-ready{opacity:1;transform:translateY(0);transition:opacity 160ms var(--ease),transform 160ms var(--ease)}
+.detail.is-crossfade{position:fixed;z-index:50;inset:0;overflow-y:auto;opacity:0;transition:opacity 160ms var(--ease)}
+.detail.is-crossfade.is-ready{opacity:1;transform:none}
+.stage__art{transition:opacity var(--dur-ui) var(--ease),transform var(--dur-ui) var(--ease)}
+.stage.is-webgl .stage__art{opacity:0}
+.stage.is-webgl canvas{opacity:1;transition:opacity var(--dur-ui) var(--ease)}
+.stage.is-css3d .stage__art{transform:perspective(var(--detail-perspective)) translate3d(var(--detail-shift-x,0px),var(--detail-shift-y,0px),var(--detail-press-z,0px)) rotateX(var(--detail-rx,0deg)) rotateY(var(--detail-ry,0deg));transform-origin:center center}
+.stage.is-css3d .stage__css-glare{opacity:var(--detail-glare-opacity,0);background-image:linear-gradient(102deg,transparent 26%,rgba(255,252,245,.34) 44%,rgba(255,252,245,.10) 52%,transparent 64%);background-size:230% 230%;background-position:calc(50% + var(--detail-glare-x,0%)) calc(50% + var(--detail-glare-y,0%));transform:perspective(var(--detail-perspective)) translate3d(var(--detail-shift-x,0px),var(--detail-shift-y,0px),var(--detail-press-z,0px)) rotateX(var(--detail-rx,0deg)) rotateY(var(--detail-ry,0deg));transition:opacity var(--dur-ui) var(--ease),background-position 90ms linear,transform 90ms var(--ease)}
+.fx-overlay.is-fading{opacity:0;transition:opacity 100ms linear}
+.fx-fallback__panel{position:fixed;z-index:2;left:var(--fallback-left);top:var(--fallback-top);width:var(--fallback-w);height:var(--fallback-h);border:1px solid var(--gold-light);background:var(--paper-deep);box-shadow:var(--shadow-2);transform-origin:center center;backface-visibility:visible;transform-style:preserve-3d}
+.fx-fallback__animated{animation-name:css-card-flip;animation-timing-function:var(--ease);animation-fill-mode:forwards}
+@keyframes css-card-flip{0%{transform:translate3d(0px,0px,0px) rotateY(0deg) scale(1,1)}10%{transform:translate3d(0px,-6px,0px) rotateY(0deg) scale(1.04,1.04)}65%{transform:translate3d(var(--fallback-dx),var(--fallback-dy),0px) rotateY(360deg) scale(var(--fallback-overshoot-x),var(--fallback-overshoot-y))}87.5%,100%{transform:translate3d(var(--fallback-dx),var(--fallback-dy),0px) rotateY(360deg) scale(var(--fallback-sx),var(--fallback-sy))}}
+.fx-fallback__panel img{display:block;width:100%;height:100%;object-fit:contain;backface-visibility:visible}
+.fx-fallback__particles{position:fixed;z-index:3;inset:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.card__sparkle,.card__picture::before{animation:none}.card__surface,.card__picture::after,.stage__art,.stage__css-glare{transition:none}.detail.is-crossfade{transition:opacity 160ms var(--ease)!important}.stage.is-css3d .stage__art,.stage.is-css3d .stage__css-glare{transform:none}}

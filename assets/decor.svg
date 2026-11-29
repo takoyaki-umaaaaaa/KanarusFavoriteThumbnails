@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 自作の星・月・蝶・花・雲・真珠・蔓・リボン。装飾を変えると一覧と詳細の額が変わります。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 32 32">
+    <path d="M16 1.5 19.4 12.6 30.5 16 19.4 19.4 16 30.5 12.6 19.4 1.5 16 12.6 12.6Z" fill="currentColor"/>
+    <circle cx="16" cy="16" r="1.8" fill="#FFFCF5"/>
+  </symbol>
+  <symbol id="star-small" viewBox="0 0 32 32">
+    <path d="M16 2 18.6 13.4 30 16 18.6 18.6 16 30 13.4 18.6 2 16 13.4 13.4Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="crescent" viewBox="0 0 40 40">
+    <path d="M29.8 4.8A17.5 17.5 0 1 0 35.2 29 15.4 15.4 0 0 1 19.7 8.4 17.6 17.6 0 0 1 29.8 4.8Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="butterfly" viewBox="0 0 64 52">
+    <path d="M30 25C19 6 4 1 3 14c-.6 8 8 15 21 15C11 28 5 35 10 42c6 9 17 2 22-11 5 13 16 20 22 11 5-7-1-14-14-13 13 0 22-7 21-15C60 1 45 6 34 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M32 22v20M28 19l-7-9M36 19l7-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="32" cy="27" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="flower" viewBox="0 0 48 48">
+    <path d="M24 18C14 7 16 2 23 3c8 1 10 8 5 15 11-10 17-7 16 1-1 7-8 10-17 6 13 6 13 13 6 17-6 4-12 0-12-12-1 13-7 16-13 12-7-5-5-12 8-17-13 4-18 0-16-8 2-8 9-8 20 1Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="24" cy="24" r="3.4" fill="currentColor"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 80 40">
+    <path d="M14 32h52c7 0 11-4 11-10 0-7-6-11-14-10-3-9-13-12-20-7-5-4-16-4-21 4-10-2-17 3-17 11 0 7 4 12 9 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M10 36h59" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  </symbol>
+  <symbol id="pearl" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M10 13a7 7 0 0 1 6-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="22" cy="22" r="1.3" fill="currentColor"/>
+  </symbol>
+  <symbol id="vine" viewBox="0 0 120 36">
+    <path d="M4 31C35 28 28 4 57 8s20 26 58 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M29 25C13 15 20 7 34 14M51 9C50 0 59-1 64 8M87 21c4-13 14-14 17-5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <circle cx="8" cy="29" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="ribbon" viewBox="0 0 120 38">
+    <path d="M2 6h116l-10 13 10 13H2l10-13Z" fill="currentColor"/>
+    <path d="M13 8 6 18l7 10M107 8l7 10-7 10" fill="none" stroke="#FFFCF5" stroke-width="1" opacity=".5"/>
+  </symbol>
+  <symbol id="youtube" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="m10 8 6 4-6 4Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24">
+    <path d="M4 3h4l12 18h-4ZM20 3 4 21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="link" viewBox="0 0 24 24">
+    <path d="m9.4 14.6 5.2-5.2M8 10l-2.5 2.5a4 4 0 0 0 5.7 5.7l2.5-2.5M16 14l2.5-2.5a4 4 0 0 0-5.7-5.7L10.3 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>

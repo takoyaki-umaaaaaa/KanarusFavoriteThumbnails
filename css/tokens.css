@@ -1,0 +1,33 @@
+/* 色・書体・余白・影・時間・額の寸法の唯一の編集箇所。変更は一覧・詳細・演出の装いに反映されます。 */
+:root{
+  /* 紙と墨 */
+  --paper:#F4EBDC; --paper-deep:#E9DCC4; --paper-shade:#DCCBAE; --white:#FFFCF5;
+  /* 夜 */
+  --night:#16263C; --night-soft:#22334C;
+  --ink:#16263C; --ink-soft:#3B4A5E; --ink-mute:#6B7889;
+  /* 金（真鍮） */
+  --gold:#B99A5B; --gold-light:#E4CE9B; --gold-deep:#8C6F3C;
+  /* 差し色 */
+  --sky:#8FBFD0; --lilac:#C9B7DE; --rose:#E7BCC6;
+  /* 影 */
+  --shadow-1:0 6px 18px rgba(22,38,60,.14);
+  --shadow-2:0 18px 44px rgba(22,38,60,.20);
+  /* 形 */
+  --radius:6px; --frame-w:1px; --frame-outline:6px;
+  --detail-perspective:1100px; /* CSSフォールバックの遠近の下限 */
+  --stage-open-inset:-72px;    /* 検査した比率0.5〜2での最大はみ出し65.57pxを覆う */
+  --detail-info-gap:88px;     /* スマホの情報欄を、傾いた板の下端より下へ */
+  /* 動き */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur-open:800ms; --dur-close:520ms; --dur-ui:180ms;
+  /* ステージ（js/stage.js の stageBox と初期値を合わせる） */
+  --stage-aspect:1.6;      /* 16/10 */
+  --stage-max-w:920px;
+  --stage-width-ratio:0.56;
+  --stage-header-h:56px;
+  /* 書体 */
+  --font-heading:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-english:"Cormorant Garamond",serif;
+  --font-logo:"Pinyon Script",cursive;
+}

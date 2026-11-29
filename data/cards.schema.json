@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "堂荷かなる・思い出のカード帖 v2",
+  "description": "data/cards.json のレコード構造。種別は自由入力です。",
+  "type": "object",
+  "required": ["version", "cards"],
+  "properties": {
+    "version": { "const": 2 },
+    "updatedAt": { "type": "string" },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "title", "summary", "description", "type", "links", "tags", "alt", "width", "height", "draft"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+          "file": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" },
+          "description": { "type": "string" },
+          "type": { "type": "string", "minLength": 1 },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "kind", "url"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["youtube", "x", "other"] },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "alt": { "type": "string", "minLength": 1 },
+          "date": { "type": "string" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "credit": { "type": "string" },
+          "draft": { "type": "boolean" },
+          "render": { "enum": ["css", "3d"] }
+        }
+      }
+    }
+  }
+}

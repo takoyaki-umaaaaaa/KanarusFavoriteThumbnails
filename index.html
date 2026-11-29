@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- カード帖の唯一の入口。一覧・詳細・開封・原寸の器を持ち、内容は data/cards.json から描画します。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="思い出の配信やお気に入りのサムネイルの置き場所">
+  <meta name="theme-color" content="#F4EBDC">
+  <title>堂荷かなる・思い出のカード帖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+JP:wght@400;500&family=Pinyon+Script&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <button id="skipToMain" class="skip-link" type="button">本文へ移動</button>
+  <div id="app" class="app">
+    <header id="siteHeader" class="site-header">
+      <a class="site-header__brand" href="#/" aria-label="カード帖の一覧へ">
+        <span class="site-header__monogram" aria-hidden="true">D·K</span>
+        <span class="site-header__brand-copy">
+          <span class="site-header__brand-overline">THE CARD ARCHIVE</span>
+          <h1 id="siteTitle" class="site-header__title">堂荷かなる・思い出のカード帖</h1>
+        </span>
+      </a>
+      <nav class="site-header__links" aria-label="堂荷かなるのリンク">
+        <a id="headerYoutube" href="https://www.youtube.com/@DouniKanaruVT" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a id="headerX" href="https://x.com/DouniKanaruVT" target="_blank" rel="noopener noreferrer">X</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="listView" class="list-view" aria-labelledby="listHeading">
+        <div class="list-view__hero">
+          <div class="list-view__hero-copy">
+            <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> DOUNI KANARU · A SMALL ARCHIVE</p>
+            <h2 id="listHeading" class="list-view__heading">ワイのお気に入り<br>サムネイル帖</h2>
+            <p id="siteSubtitle" class="list-view__subtitle">関係ないのもありますが―――</p>
+            <p id="siteDescription" class="list-view__description">せっかく作ったんだしもっと見せつけたい。そういう趣旨のものです</p>
+            <button id="exploreButton" class="list-view__explore" type="button">カードを見る <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="list-view__medallion" aria-hidden="true">
+            <div class="list-view__medallion-ring">
+              <svg class="list-view__moon"><use href="assets/decor.svg#crescent"></use></svg>
+              <svg class="list-view__star list-view__star--a"><use href="assets/decor.svg#star"></use></svg>
+              <svg class="list-view__star list-view__star--b"><use href="assets/decor.svg#star-small"></use></svg>
+              <svg class="list-view__star list-view__star--c"><use href="assets/decor.svg#star-small"></use></svg>
+              <span class="list-view__medallion-letter">Memories</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="list-view__gallery" id="gallery">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">I · THE COLLECTION</p>
+              <h2 class="section-heading__title">カードをひらく</h2>
+            </div>
+            <p id="galleryFolio" class="section-heading__folio" aria-hidden="true">01 <span>/</span> 01</p>
+          </div>
+          <div class="list-view__toolbar">
+            <div class="list-view__filter-area">
+              <p class="list-view__filter-label">種別で選ぶ</p>
+              <div id="typeChips" class="chip-list" role="group" aria-label="種別で絞り込む"></div>
+              <div class="list-view__search-row">
+                <div class="list-view__search">
+                  <label for="searchInput">ことばで探す</label>
+                  <div class="search-field">
+                    <span class="search-field__icon" aria-hidden="true"></span>
+                    <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="タイトル・説明・タグから探す" aria-controls="cardGrid">
+                  </div>
+                </div>
+                <button id="resetFilters" class="list-view__reset" type="button">絞り込みをリセット</button>
+              </div>
+            </div>
+            <div class="list-view__toolbar-status">
+              <p id="listCount" class="list-view__count" aria-live="polite">カードを読み込んでいます</p>
+              <label class="switch" for="openingToggle">
+                <span class="switch__text">開封演出</span>
+                <input id="openingToggle" class="switch__input" type="checkbox" checked>
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </label>
+            </div>
+          </div>
+          <div id="cardGrid" class="card-grid" aria-label="カードの一覧"></div>
+          <div id="listEmpty" class="empty-state" hidden>
+            <svg class="empty-state__icon" aria-hidden="true"><use href="assets/decor.svg#star"></use></svg>
+            <p>まだカードがありません。images/ に画像を置いて、cards.json に追記するのだ。</p>
+          </div>
+          <nav id="pagination" class="pagination" aria-label="ページ送り" hidden>
+            <button id="prevPage" class="pagination__edge" type="button" disabled><span aria-hidden="true">←</span> 前へ</button>
+            <div id="pageButtons" class="pagination__numbers"></div>
+            <button id="nextPage" class="pagination__edge" type="button" disabled>次へ <span aria-hidden="true">→</span></button>
+          </nav>
+          <p class="list-view__phase-note">携帯からだと表示が崩れるかも。ゴメンネ。</p>
+        </div>
+        <footer class="site-footer">
+          <div class="site-footer__ornament" aria-hidden="true"><svg><use href="assets/decor.svg#vine"></use></svg></div>
+          <p id="footerTitle">思い返せば、色々ありました</p>
+          <p id="footerNote">どれも良い思い出ですｩｩｩ</p>
+          <div class="site-footer__links"><a id="footerYoutube" href="https://www.youtube.com/@DouniKanaruVT" target="_blank" rel="noopener noreferrer">YouTube</a><a id="footerX" href="https://x.com/DouniKanaruVT" target="_blank" rel="noopener noreferrer">X</a></div>
+          <small id="footerYear">© 2026</small>
+        </footer>
+      </section>
+
+      <section id="detailView" class="detail" aria-labelledby="detailHeading" hidden>
+        <header class="detail__topbar">
+          <button id="backButton" class="detail__back" type="button" aria-label="一覧へ戻る"><span aria-hidden="true">←</span> 一覧へ戻る</button>
+          <span class="detail__topbar-mark" aria-hidden="true">D·K <span>／</span> THE CARD ARCHIVE</span>
+          <div class="detail__topbar-actions">
+            <button id="originalButton" class="detail__original" type="button" aria-label="原寸で見る">原寸で見る <span aria-hidden="true">↗</span></button>
+            <label class="switch switch--small" for="detail3dToggle">
+              <span class="switch__text">鑑賞モード</span>
+              <input id="detail3dToggle" class="switch__input" type="checkbox" aria-label="鑑賞モード（詳細3D）" checked>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </label>
+          </div>
+        </header>
+        <div class="detail__night" aria-hidden="true">
+          <svg class="detail__night-moon"><use href="assets/decor.svg#crescent"></use></svg>
+          <svg class="detail__night-star detail__night-star--a"><use href="assets/decor.svg#star-small"></use></svg>
+          <svg class="detail__night-star detail__night-star--b"><use href="assets/decor.svg#star-small"></use></svg>
+        </div>
+        <div id="detailBody" class="detail__body">
+          <div id="stage" class="stage" aria-label="額に入った作品。押すと原寸で表示します">
+            <div class="stage__mat">
+              <img id="detailArt" class="stage__art" alt="" decoding="async">
+              <span class="stage__css-glare" aria-hidden="true"></span>
+            </div>
+            <div id="stageCanvasHost" class="stage__canvas-host" aria-hidden="true"></div>
+            <span id="detailMissing" class="stage__missing" role="status" hidden>画像を読み込めませんでした。ファイル名をご確認ください。</span>
+            <button id="stageOpen" class="stage__open" type="button" aria-label="原寸で見る"><span class="visually-hidden">原寸で見る</span></button>
+            <span class="stage__corner stage__corner--tl" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--tr" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--bl" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--br" aria-hidden="true"></span>
+          </div>
+          <div class="detail__info">
+            <p class="detail__eyebrow">A CARD FROM THE ARCHIVE <span aria-hidden="true">✦</span> <span id="detailIndex">—</span></p>
+            <h2 id="detailHeading" class="detail__heading" tabindex="-1">—</h2>
+            <div id="detailBadges" class="detail__badges"></div>
+            <dl class="detail__record">
+              <div class="detail__record-row"><dt>タイトル</dt><dd id="detailTitle">—</dd></div>
+              <div class="detail__record-row"><dt>概要</dt><dd id="detailSummary">—</dd></div>
+              <div class="detail__record-row"><dt>詳細説明</dt><dd id="detailDescription">—</dd></div>
+              <div class="detail__record-row"><dt>URL</dt><dd id="detailLinks">未設定</dd></div>
+              <div class="detail__record-row"><dt>種別</dt><dd id="detailType">—</dd></div>
+            </dl>
+            <nav class="detail__neighbors" aria-label="前後のカード">
+              <button id="detailPrev" class="detail__neighbor" type="button" disabled><span aria-hidden="true">←</span> 前のカード</button>
+              <span id="detailPosition" class="detail__position" aria-live="polite">—</span>
+              <button id="detailNext" class="detail__neighbor" type="button" disabled>次のカード <span aria-hidden="true">→</span></button>
+            </nav>
+            <p id="detailCredit" class="detail__credit" hidden></p>
+            <div class="detail__actions">
+              <button id="copyButton" class="detail__copy" type="button">この詳細へのリンクをコピー <span aria-hidden="true">↗</span></button>
+              <p id="copyStatus" class="detail__copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notFound" class="not-found" hidden>
+        <svg aria-hidden="true"><use href="assets/decor.svg#crescent"></use></svg>
+        <h2>このカードは見つからなかったのだ……。</h2>
+        <p>一覧から、もう一度選んでみてください。</p>
+        <a href="#/">一覧へ戻る</a>
+      </section>
+      <section id="loadError" class="not-found" hidden>
+        <svg aria-hidden="true"><use href="assets/decor.svg#cloud"></use></svg>
+        <h2>カード帖を開けませんでした。</h2>
+        <p id="loadErrorDetail">時間をおいて、もう一度お試しください。</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="fxOverlay" class="fx-overlay" hidden aria-hidden="true">
+    <svg id="fxFrame" class="fx-overlay__frame" aria-hidden="true"><rect id="fxFrameLine" class="fx-overlay__frame-line"></rect></svg>
+    <div id="fxHandoff" class="fx-overlay__handoff" hidden><img id="fxHandoffArt" alt=""></div>
+    <div id="fxFallbackHost" class="fx-overlay__fallback-host"></div>
+  </div>
+
+  <dialog id="lightbox" class="lightbox" aria-label="原寸画像" aria-modal="true">
+    <div class="lightbox__topbar">
+      <div class="lightbox__heading"><span class="lightbox__overline">ORIGINAL SIZE</span><h2 id="lightboxTitle">—</h2></div>
+      <div class="lightbox__buttons">
+        <button id="lightboxPrev" type="button" aria-label="前の画像">←</button>
+        <button id="lightboxNext" type="button" aria-label="次の画像">→</button>
+        <button id="lightboxZoom" type="button" aria-pressed="false">100%</button>
+        <button id="lightboxClose" type="button" class="lightbox__close">額に戻す <span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div id="lightboxViewport" class="lightbox__viewport">
+      <img id="lightboxArt" alt="" decoding="async">
+      <p id="lightboxMissing" class="lightbox__missing" role="status" hidden>原寸画像を読み込めませんでした。ファイル名をご確認ください。</p>
+    </div>
+    <p id="lightboxCaption" class="lightbox__caption"></p>
+    <p class="lightbox__hint">ダブルクリック／ダブルタップ／「＋」で100%表示と全体表示を切り替えられます。</p>
+  </dialog>
+  <output id="fxDebug" class="fx-debug" hidden aria-live="polite"></output>
+  <p id="motionStatus" class="motion-status" role="status" hidden>モーション設定により無効：開封演出・鑑賞モード</p>
+  <noscript><p class="noscript">カード帖を開くには JavaScript を有効にしてください。</p></noscript>
+</body>
+</html>

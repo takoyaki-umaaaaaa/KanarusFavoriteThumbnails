@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-26",
+  "cards": [
+    {
+      "id": "zatsudan-070",
+      "file": "images/雑談サムネ70.png",
+      "title": "Douni Kanaru",
+      "summary": "黒地に白い蝶と花、星屑を配したモノクロ調のサムネイル。（仮）",
+      "description": "（下書き）中央に短髪の少女、周囲に白い蝶と花、左下に光る蝶を配置し、左側に筆記体で名前を大きく書いたデザイン。白・黒・淡いグレーを基調に、瞳と星の光だけがアクセントになっています。どの配信で使われたかは未確認のため、断定は避けています。",
+      "url": "",
+      "type": "雑談サムネ",
+      "tags": ["モノクロ", "蝶", "花", "星", "スクリプト", "URL未設定"],
+      "alt": "黒い背景に白い蝶と花が舞い、緑の瞳の少女がこちらを見つめる。左に筆記体で『Douni Kanaru』の文字。",
+      "date": "",
+      "width": 1280,
+      "height": 720,
+      "draft": true
+    },
+    {
+      "id": "zatsudan-072",
+      "file": "images/雑談サムネ72.png",
+      "title": "Shall we CHAT?",
+      "summary": "窓辺と紫陽花、水彩の淡い色合いで描いた雑談向けサムネイル。（仮）",
+      "description": "（下書き）白い窓枠の向こうに短髪の少女、手前に紫陽花とレースの衣装。白・淡い水色・淡いピンクを基調に、左側へ『Shall we CHAT?』『LET'S TAKE IT EASY』の文字を筆記体と太セリフで組んでいます。ゆるやかな雑談を想起させるデザインですが、実際の使用配信は未確認です。",
+      "url": "",
+      "type": "雑談サムネ",
+      "tags": ["水彩", "パステル", "紫陽花", "窓", "セリフ", "URL未設定"],
+      "alt": "白い窓枠にもたれる短髪の少女と紫陽花。左に『Shall we CHAT?』『LET'S TAKE IT EASY』の文字。",
+      "date": "",
+      "width": 1280,
+      "height": 720,
+      "draft": true
+    },
+    {
+      "id": "idol-talk-3-promo-04",
+      "file": "images/IDOL TALK 3 宣伝画像-4.png",
+      "title": "IDOL TALK #3「Rewind Together」",
+      "summary": "ピンク×ネイビーのレトロ漫画ハーフトーンで作られた正方形の宣伝画像。（仮）",
+      "description": "（下書き）網点の効いたピンクと濃紺の2色構成。大きく斜めに流れる髪と、下部に極太のサンセリフで『Rewind Together』、上部に小さく『IDOL TALK』、下部に『LET'S REVISIT OUR FAVORITE MOMENTS』を配置。コラボ企画「IDOL TALK」の告知用と思われますが、画像単体からは配信 URL を特定できないため URL は空としています。",
+      "url": "",
+      "type": "コラボ・企画宣伝",
+      "tags": ["ハーフトーン", "網点", "レトロ", "ピンク", "ネイビー", "正方形", "URL未設定"],
+      "alt": "ピンクと濃紺の網点で描かれた少女の顔と髪。中央下に白い極太文字で『Rewind Together』、上に『IDOL TALK』。",
+      "date": "",
+      "width": 800,
+      "height": 800,
+      "draft": true
+    },
+    {
+      "id": "ogiri-answer-001",
+      "file": "images/大喜利回答画像1.png",
+      "title": "（お題回答）扉の向こうのふたり",
+      "summary": "開いた扉の中で2人が抱き合う、ラフな手描き線画の回答画像。（仮）",
+      "description": "（下書き）白地に黒の細い線のみで、開いたドアの内側に立つ2人が腕を回して抱き合う様子を描いたもの。お笑い絵画道場／大喜利系の企画で使う回答用の一枚と思われます。お題の内容と使用回は未確認のため記載していません。",
+      "url": "",
+      "type": "大喜利・回答画像",
+      "tags": ["線画", "手描き", "白黒", "ドア", "URL未設定"],
+      "alt": "開いた扉の中で、2人が向かい合って抱き合っている黒い線画。",
+      "date": "",
+      "width": 546,
+      "height": 533,
+      "draft": true
+    },
+    {
+      "id": "Profile (Takoyaki_Umaaaaaa)",
+      "file": "images/Profile(TakoyakiUmaaaaaa).svg",
+      "title": "昔のプロフィール画像",
+      "summary": "さくらちゃんとケルベロスが踊るプロフィール",
+      "description": "桜が散る中、さくらちゃんとケルベロスが元気に動いているプロフィール画像",
+      "url": "",
+      "type": "その他",
+      "tags": ["プロフィール", "手描き", "URL未設定"],
+      "alt": "CCさくらのさくらちゃんとケルベロスが踊る Takoyaki_Umaaaaaa のプロフィール画像",
+      "date": "",
+      "width": 480,
+      "height": 480,
+      "draft": false
+    }
+  ]
+}

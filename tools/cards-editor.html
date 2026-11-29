@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- file:// で使うカード情報エディタ。画像フォルダとJSONを手元で読み、差分を保存し、cards.jsonを書き出します。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>カード情報を整える | 堂荷かなる・思い出のカード帖</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="./cards-editor.css">
+  <script src="./cards-editor.js" defer></script>
+</head>
+<body>
+  <a class="editor__skip" href="#editorMain">編集欄へ移動</a>
+  <header class="editor__header">
+    <div class="editor__brand"><span class="editor__seal" aria-hidden="true">D·K</span><div><p>DOUNI KANARU · ARCHIVE DESK</p><h1>カード情報を、<br>一枚ずつ整える。</h1></div></div>
+    <p class="editor__offline">この画面はローカル専用。画像と文章を外部へ送信しません。</p>
+  </header>
+  <main id="editorMain" class="editor" tabindex="-1">
+    <section class="editor__imports" aria-label="資料の読み込みと書き出し">
+      <div class="editor__import-actions">
+        <button id="folderButton" type="button">画像フォルダを選ぶ</button>
+        <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+        <button id="jsonButton" type="button">cards.json を開く</button>
+        <input id="jsonInput" type="file" accept=".json,application/json" hidden>
+        <button id="exportButton" class="editor__export" type="button">cards.json を書き出す <span aria-hidden="true">↗</span></button>
+      </div>
+      <div id="dropZone" class="editor__drop" role="button" tabindex="0" aria-label="cards.json をここにドロップ、または選択">
+        <span aria-hidden="true">✧</span> cards.json をここにドロップしても読み込めます
+      </div>
+      <p id="importStatus" class="editor__status" role="status">画像フォルダまたは cards.json を選んでください。保存済みの差分があれば復元します。</p>
+      <p class="editor__hint"><code>_sample/</code> は自動投入しません。画像の内容や配信日は推測しないため、alt と説明はご自身で確認してください。</p>
+    </section>
+
+    <div class="editor__workspace">
+      <aside class="editor__sidebar" aria-labelledby="sidebarTitle">
+        <div class="editor__sidebar-head"><h2 id="sidebarTitle">作品一覧</h2><label class="editor__only"><input id="incompleteOnly" type="checkbox"> 未入力のみ</label></div>
+        <p id="recordCount" class="editor__count" aria-live="polite">0 件</p>
+        <ul id="cardList" class="editor__list"></ul>
+      </aside>
+
+      <section class="editor__panel" aria-labelledby="formTitle">
+        <div id="noSelection" class="editor__empty"><svg aria-hidden="true"><use href="../assets/decor.svg#crescent"></use></svg><h2>一枚を選んでください</h2><p>左の画像から選ぶと、この場所に編集欄が開きます。</p></div>
+        <div id="editorFields" hidden>
+          <div class="editor__panel-head"><div><p class="editor__eyebrow">A CARD FROM THE ARCHIVE</p><h2 id="formTitle">カードの記録</h2></div><span id="currentPosition" class="editor__position">—</span></div>
+          <figure class="editor__preview">
+            <div class="editor__preview-frame"><img id="previewImage" alt="選択した画像のプレビュー"><span id="previewMissing" class="editor__preview-missing" hidden>画像を開けませんでした。フォルダとファイル名をご確認ください。</span><svg class="editor__preview-star" aria-hidden="true"><use href="../assets/decor.svg#star"></use></svg></div>
+            <figcaption id="previewCaption">—</figcaption>
+          </figure>
+          <form id="cardForm" novalidate>
+            <div class="editor__fields">
+              <label>カードID <input id="idField" name="id" type="text" autocomplete="off" required pattern="[a-z0-9][a-z0-9-]{0,63}" aria-describedby="idHelp"><small id="idHelp">半角小文字・数字・ハイフン、最大64文字</small></label>
+              <label>画像ファイル名（images/ からの相対） <input id="fileField" name="file" type="text" autocomplete="off" required></label>
+              <label>幅（px） <input id="widthField" name="width" type="number" min="1" step="1" required></label>
+              <label>高さ（px） <input id="heightField" name="height" type="number" min="1" step="1" required></label>
+              <label>タイトル <input id="titleField" name="title" type="text" required></label>
+              <label>概要（一覧にも表示） <textarea id="summaryField" name="summary" rows="2" required></textarea></label>
+              <label class="editor__wide">詳細説明 <textarea id="descriptionField" name="description" rows="5" required></textarea></label>
+              <label>種別（自由入力） <input id="typeField" name="type" type="text" list="typeSuggestions" required><datalist id="typeSuggestions"></datalist></label>
+              <label>タグ（カンマ区切り） <input id="tagsField" name="tags" type="text"></label>
+              <label class="editor__wide">画像の説明（alt・必須） <textarea id="altField" name="alt" rows="3" required aria-describedby="altCount"></textarea><output id="altCount" class="editor__char-count">0 文字</output></label>
+              <label>日付（不明なら空欄） <input id="dateField" name="date" type="text" placeholder="YYYY-MM-DD"></label>
+              <label>クレジット <input id="creditField" name="credit" type="text"></label>
+              <label id="renderLabel">SVG の表示方法 <select id="renderField" name="render"><option value="css">CSS・アニメーションを維持</option><option value="3d">3D・静止画として扱う</option></select></label>
+              <label class="editor__draft"><input id="draftField" name="draft" type="checkbox" checked> 下書きとして扱う</label>
+            </div>
+            <fieldset class="editor__links"><legend>URL</legend><p>未確認なら空のままにしてください。HTTPS 以外のリンクは書き出す前に確認します。</p><div id="linksList"></div><button id="addLinkButton" type="button">＋ URLを追加</button></fieldset>
+            <section class="editor__validation" aria-labelledby="validationTitle"><h3 id="validationTitle">入力の確認</h3><ul id="validationList" aria-live="polite"></ul></section>
+          </form>
+        </div>
+      </section>
+    </div>
+    <footer class="editor__footer"><p id="missingCount" aria-live="polite">未入力 0 件</p><p id="saveStatus" role="status">編集内容はこのブラウザに差分で保存します。</p><button id="discardButton" type="button">保存データを破棄</button></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="100%"
+     height="100%"
+     viewBox="0 0 290 440"
+     preserveAspectRatio="xMidYMid meet"
+     overflow="visible"
+     style="display:block;overflow:visible;background:#9cbdf8;">
+  <title>Takoyaki_umaaaaaa Profile Card</title>
+  <style type="text/css"><![CDATA[
+.Stage,
+.Stage * {
+  font-family: "游明朝", YuMincho, "ヒラギノ明朝 ProN W3", "Hiragino Mincho ProN", "HG明朝E", "ＭＳ Ｐ明朝", "ＭＳ 明朝", serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.Stage {
+  width: 290px;
+  height: 440px;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+  font-size: 16px;
+  line-height: normal;
+  color: #000000;
+}
+
+/* 赤いフリップボタン */
+.FakeBtn1 {
+  display: inline-block;
+  position: absolute;
+  right: 20%;
+  top: 43%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: red;
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.21),
+              2px 2px 6px 0px rgba(0, 0, 0, 0.21) inset;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.FakeBtn1:hover {
+  transform: scale(1.1);
+  filter: brightness(1.08);
+}
+.FakeBtn1:active {
+  transform: scale(0.95);
+}
+
+/* FlipCard ベース */
+.FlipCardBase {
+  position: relative;
+  z-index: 100;
+  width: 250px;
+  height: 400px;
+  border: none;
+  perspective: 1300px;
+  background-color: transparent;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+/* 純CSS フリップ状態制御（URLハッシュ非依存・JS不使用） */
+.FlipToggle {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.FlipToggle:checked ~ .FlipCardFB {
+  transform: rotateY(180deg);
+}
+.FlipToggle:checked ~ .FlipCardFB .FlipCardFront {
+  pointer-events: none;
+  z-index: 1;
+}
+.FlipToggle:checked ~ .FlipCardFB .FlipCardBack {
+  pointer-events: auto;
+  z-index: 2;
+}
+.FlipToggle:checked ~ .FlipCardFB .sun,
+.FlipToggle:checked ~ .FlipCardFB .cloud,
+.FlipToggle:checked ~ .FlipCardFB .notewrap {
+  display: none;
+}
+
+/* FlipCard 表・裏 */
+.FlipCardFB {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: none;
+  background-color: transparent;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease-out 0s;
+  transform: rotateY(0deg);
+}
+.FlipCardFront,
+.FlipCardBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 1px 1px 2px 1px rgba(0, 0, 0, 0.4);
+}
+.FlipCardFront {
+  transform: rotateY(0deg) translateZ(0.5px);
+  background-color: #FFF6E5;
+  pointer-events: auto;
+  z-index: 2;
+}
+.FlipCardBack {
+  transform: rotateY(180deg) translateZ(0.5px);
+  background-color: lightgray;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ProfileName {
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: normal;
+  color: #0000ee;
+}
+.CardDivider {
+  color: #bbbbbb;
+  border-color: #bbbbbb;
+  margin: 10px 50px;
+  padding: 0;
+}
+.ProfileBio {
+  font-size: 14px;
+  margin: 0 25px;
+  text-align: left;
+  font-weight: normal;
+}
+
+/* プロフィールの円 */
+#profcercle {
+  background: transparent;
+  box-shadow: 4px 4px 0px 0px rgba(209, 132, 23, 0.7) inset,
+              2px 2px 0px 0px rgba(209, 132, 23, 0.7);
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 10px solid rgba(255, 221, 153, 0.8);
+  border-radius: 50%;
+}
+#profcercle:hover > .board {
+  animation: boardhoverani 0.4s ease-out 0s infinite alternate;
+}
+@keyframes boardhoverani {
+  0% { transform: rotateX(-20deg); }
+  100% { transform: rotateX(0deg); }
+}
+#profcercle:hover > .board > .board2 {
+  animation: boardYani 6s ease-in-out 0s infinite alternate;
+}
+@keyframes boardYani {
+  0% { transform: rotateY(-30deg); }
+  100% { transform: rotateY(30deg); }
+}
+
+/* Profile背景の動き（ホバー演出） */
+#profcercle ~ .sun {
+  left: -50px;
+  top: -100px;
+  opacity: 0;
+  transform: rotateZ(0deg) translateX(-100px) translateY(0px);
+  transition: all 0.5s ease-out 0s;
+}
+#profcercle:hover ~ .sun {
+  left: 20px;
+  top: -100px;
+  opacity: 1;
+  transform: rotateZ(-90deg) translateX(-100px) translateY(0px);
+}
+#profcercle ~ .cloud {
+  opacity: 0;
+}
+#profcercle:hover ~ .cloud {
+  animation: cloudaniOut 10s linear 0s infinite forwards;
+}
+#profcercle ~ .notewrap {
+  display: block;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotateZ(540deg) translateX(300px) translateY(-300px);
+  transition: all 2s ease-out 0s;
+}
+#profcercle:hover ~ .notewrap {
+  display: block;
+  position: absolute;
+  opacity: 1;
+  transform: rotateZ(0deg) translateX(0px) translateY(0px);
+}
+
+/* 円の内側 人物画像部分 */
+.board,
+.board2 {
+  margin: 0;
+  padding: 0;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: 50% 50%;
+}
+.board {
+  animation: boardanimeY 4s ease-in-out 0s infinite alternate;
+}
+@keyframes boardanimeY {
+  0% { transform: rotateY(-30deg); }
+  100% { transform: rotateY(30deg); }
+}
+.board2 {
+  animation: boardanimeX 4s ease-in-out -2s infinite alternate;
+}
+@keyframes boardanimeX {
+  0% { transform: rotateX(-30deg); }
+  100% { transform: rotateX(30deg); }
+}
+
+.sakura3 {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgBAMAAACP+qOmAAAAKlBMVEUAAADzrMy6LLO6grhjbq+I2PMx3mX/vEf/w1z/pkf/2rPPFhb/VFTPtLQjtt/bAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfgCQYKADmgeYFRAAAA80lEQVR42u3dwQ3DIBAAQeiA679ZJ4rSgmV5ZzpYcVzwK2sBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAITNzCn17okVN4NLxb/gaS0tR1w44lDyP/jEZjp0jaO3uPb4SL2nV2ugAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAhtpfVu9i8MQmWvDrJ7p0i6vBI1iwYEtL8HODS4/p3McDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADzYntMKnmkV70/w5IJPLXgEv3tptbZW7YC/Mx37IQYAAAAAAOAmF7PmDdUDK4sbAAAAAElFTkSuQmCC");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(-80px);
+  transform: translateZ(-80px);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.sakura2 {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgBAMAAACP+qOmAAAAKlBMVEUAAADzrMy6LLO6grhjbq+I2PMx3mX/vEf/w1z/pkf/2rPPFhb/VFTPtLQjtt/bAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfgCQYKAA2BzXXkAAABCklEQVR42u3YwQ3CMBBEUbuDnf6bBRQJOHEOnvc6+Npk7WQtAAAAAAAAAOA2klT17mfwtAVH8OnB0xYcwWcfS13PdNpGnLYR77YRtwaPl/jwEZuwYEtLsHPYkr7N0qr6qwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQLMk09e7G4Ag+PXgECxb8z+dw1dLqC151wbstGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+GmnqzeXovmWFb+DW5K/gqctOIJP3tJFe2u3BX+S2+4egk8Pnrbgpu+lrt5X8CwAAAAAKPQA1+kT96I1lHgAAAAASUVORK5CYII=");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(-40px);
+  transform: translateZ(-40px);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.person {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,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");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(0px);
+  transform: translateZ(0px);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.nameboard {
+  height: 1.5em;
+  width: calc(18 * 0.5em);
+  background-color: #FFDD99;
+  opacity: 0.6;
+  -webkit-transform: translateZ(50px);
+  transform: translateZ(50px);
+  position: absolute;
+  font-size: 0.8em;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  bottom: 2em;
+  left: -1em;
+}
+.myname {
+  height: 1.5em;
+  width: calc(18 * 0.5em);
+  opacity: 0.6;
+  -webkit-transform: translateZ(70px);
+  transform: translateZ(70px);
+  position: absolute;
+  font-size: 0.8em;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  bottom: 3em;
+  left: -2em;
+}
+.balloon {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgBAMAAACP+qOmAAAALVBMVEX///8AAADzrMy6LLO6grhjbq+I2PMx3mX/vEf/w1z/pkf/2rPPFhb/VFTPtLTpn6LzAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfgCQUOBh5GlZSOAAACGElEQVR42u3dS07EMBBAwfgG7vtfFgXmw5IFQsKvasP6KYndzoyG6wIAAAAAAAD4kbWjwZlwwZngqS1ago8P3rHgJfj0VXpawTOR4jt43bUrdIXv4H3FbukrGLxjwUuw4COCJxb8XpwrG/FcsX0pGzyVaXpep6XPAbMTfA/TiXXre/AVCu4cl+b1Jxa8M4PHfu5Ksbd4ueAMwcdLBk+tuhd89YJX5tOlanBrL84Fm7YECxb8/4JHsODDgjtP8uSCHwNm5s3l82V85rwU/hZAatES7AWAh1iwc6JgwYL/OLjVLDgwcsWmrokNIa3PTB9fEp/U9b2/RdxZtb7W6Mkt061pqxe8Y8HOSwffy4IT93IuuPP16eexcJVOhi1jBxYsWPB/3JdKR2HBggULNlvaiAULFixYsNODyUOwYMGCBQsWLFiwYMG/F+xALNgbAKuWYMGCBQsWLNgwbbYULNhxyb4kWLDJwzItWLDgXw9eW/DZwaWfLpnY+JEL/mxdueAdC55ccOx86H8RORMf+Bin7miPsGBrljXLmuWOdoEF//2mNLFHOHGx78gp/eDj2u/fEE+s17Pv6zvTuaPXfV1X5s3Wejy/mZ+Kf2Zm/gPiGKQ5fRWrBbvFAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADvUBKtwYTXGvPJ0AAAAASUVORK5CYII=");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(20px) translateX(10px) translateY(-10px) rotateX(-45deg) rotateZ(-30deg);
+  transform: translateZ(20px) translateX(10px) translateY(-10px) rotateX(-45deg) rotateZ(-30deg);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.dog {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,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");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(60px);
+  transform: translateZ(60px);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.sakura1 {
+  height: 100%;
+  width: 100%;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAHgBAMAAACP+qOmAAAAKlBMVEUAAADzrMy6LLO6grhjbq+I2PMx3mX/vEf/w1z/pkf/2rPPFhb/VFTPtLQjtt/bAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfgCQYJOyzzUDTbAAABTklEQVR42u3dgWnDQBAAwf8OdP03G0KMUQVB+p3pYNHJlt6YWwsAAAAAAAAAAAAAAAAAAAD4L3uuVvBMq3hPrLgZPLng0iWeWvHUivenOBc8tZnuDPW0LvF3oiOX+NYr+OwbWLBgwYLf9ildeu6IneMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcKDaNp5dC45tXP7bMSVY8Fm3cDG4thevswlwBIcmWrDgw4JrC3kb70y1fby3mU69PLSepgEAAAAAeJ3aSfbv6f0uRbd+f7sFT2iiBQsW7ENL8POHetWKa8GX4MODl+Czg69acOoMYGr/4AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4uB3br7lqC0V3cWXs1Rro4Jrr0GLgb2/lKgsWLFiw4Od/D+eetLwyAgAAAAAAAAAAAAAAAAAAAAAAAMDr/ABfbygRwBrl6AAAAABJRU5ErkJggg==");
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-transform: translateZ(80px);
+  transform: translateZ(80px);
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Profile背景定義（太陽・雲・音符） */
+.sun {
+  position: absolute;
+  left: -200px;
+  top: -200px;
+  width: 40px;
+  height: 40px;
+  border: 10px solid #ffd100;
+  border-radius: 50%;
+  animation: sunlight 0.6s linear infinite;
+  background-color: #ffed36;
+  pointer-events: none;
+}
+@keyframes sunlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 237, 54, 0.3),
+                0 0 0 20px rgba(255, 237, 54, 0.2),
+                0 0 0 40px rgba(255, 237, 54, 0.1),
+                0 0 0 60px rgba(255, 237, 54, 0.05);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(255, 237, 54, 0.2),
+                0 0 0 40px rgba(255, 237, 54, 0.1),
+                0 0 0 60px rgba(255, 237, 54, 0.05),
+                0 0 0 80px rgba(255, 237, 54, 0);
+  }
+}
+
+.cloud,
+.cloud:before,
+.cloud:after {
+  position: absolute;
+  left: 100%;
+  top: -20px;
+  width: 20px;
+  height: 20px;
+  background-color: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+}
+@keyframes cloudaniOut {
+  0%   { transform: translateX(20px);  opacity: 0; }
+  5%   { transform: translateX(10px);  opacity: 1; }
+  50%  { transform: translateX(0px);   opacity: 1; }
+  95%  { transform: translateX(-10px); opacity: 1; }
+  100% { transform: translateX(-20px); opacity: 0; }
+}
+.cloud:before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: 50%;
+  box-shadow: 15px 0px 0 0 #fff,
+              0 -1px 0 0 #abaaaa inset,
+              0 -2px 0 -0.3px #e0e0e0 inset;
+}
+.cloud:after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  top: 100%;
+  width: 160%;
+  height: 50%;
+  border-radius: 10px;
+  box-shadow: 0 -1px 0 0 #abaaaa inset,
+              0 -2px 0 -0.3px #e0e0e0 inset;
+}
+
+.notebase {
+  position: absolute;
+  left: 10px;
+  top: 200px;
+  animation: notebaseani 0.4s ease-out 0s infinite alternate;
+}
+@keyframes notebaseani {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-20px); }
+}
+.note8 {
+  position: relative;
+  width: 8px;
+  height: 5px;
+  background-color: #777777;
+  border-radius: 50%;
+  opacity: 0.6;
+  transform-origin: 50% -100%;
+  animation: noteani 0.6s ease-out 0s infinite alternate;
+}
+.note8:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  width: 20%;
+  height: 300%;
+  background-color: #777777;
+}
+@keyframes noteani {
+  0% { transform: rotateZ(-10deg) skewY(-20deg); }
+  100% { transform: rotateZ(10deg) skewY(-20deg); }
+}
+.note16 {
+  position: relative;
+  width: 8px;
+  height: 5px;
+  background-color: #777777;
+  border-radius: 50%;
+  opacity: 0.6;
+  box-shadow: 16px 0px 0 0px #777777;
+  transform-origin: 200% -100%;
+  animation: noteani 0.7s ease-out 0.3s infinite alternate;
+}
+.note16:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  width: 20%;
+  height: 300%;
+  background-color: #777777;
+  box-shadow: 16px 0px 0 0px #777777;
+}
+.note16:after {
+  content: '';
+  position: absolute;
+  left: 80%;
+  top: -300%;
+  width: 220%;
+  height: 100%;
+  background-color: #777777;
+}
+
+/* 裏面用定義 */
+.ProfBackFace {
+  width: 100px;
+  height: 100px;
+}
+  ]]></style>
+  <foreignObject x="0" y="0" width="290" height="440" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="Stage">
+      <div class="FlipCardBase" id="ProfileCard">
+        <input type="checkbox" id="FlipToggle" class="FlipToggle" aria-label="カードを裏返す" />
+        <div class="FlipCardFB">
+          <!-- カード 表 -->
+          <div class="FlipCardFront">
+            <br/><br/>
+            <!-- プロフ画像 -->
+            <section id="profcercle">
+              <div class="board elem">
+                <div class="board2 elem2">
+                  <div class="sakura3"></div>
+                  <div class="sakura2"></div>
+                  <div class="person"></div>
+                  <div class="nameboard"></div>
+                  <div class="myname">Takoyaki_umaaaaaa</div>
+                  <div class="balloon"></div>
+                  <div class="dog"></div>
+                  <div class="sakura1"></div>
+                </div>
+              </div>
+            </section>
+            <div class="sun">&#160;</div>
+            <div class="cloud" style="left:100%;top:10px;animation-delay:0s;">&#160;</div>
+            <div class="cloud" style="left:60%;top:-20px;animation-delay:2.3s;">&#160;</div>
+            <div class="cloud" style="left:5%;top:50px;animation-delay:0.5s;">&#160;</div>
+            <div class="notewrap" style="left:20px;top:-70px;transition-delay:1.0s;"><div class="notebase" style="animation-delay:0.5s;"><div class="note8">&#160;</div></div></div>
+            <div class="notewrap" style="left:35px;top:-85px;transition-delay:0.8s;"><div class="notebase" style="animation-delay:0.2s;"><div class="note16">&#160;</div></div></div>
+            <div class="notewrap" style="left:60px;top:-70px;transition-delay:0.6s;"><div class="notebase" style="animation-delay:0.4s;"><div class="note8">&#160;</div></div></div>
+            <div class="notewrap" style="left:150px;top:-70px;transition-delay:0.4s;"><div class="notebase" style="animation-delay:0.3s;"><div class="note16">&#160;</div></div></div>
+            <div class="notewrap" style="left:180px;top:-80px;transition-delay:0.2s;"><div class="notebase" style="animation-delay:0.0s;"><div class="note16">&#160;</div></div></div>
+            <div class="notewrap" style="left:210px;top:-75px;transition-delay:0s;"><div class="notebase" style="animation-delay:0.2s;"><div class="note8">&#160;</div></div></div>
+            <!-- プロフ情報 -->
+            <div>
+              <br/>
+              <span class="ProfileName">Takoyaki_umaaaaaa</span>
+            </div>
+            <label for="FlipToggle" class="FakeBtn1" title="裏面を表示">&#160;</label>
+            <hr class="CardDivider" />
+            <div class="ProfileBio">
+              色々なところでBlogを書いてはやめ、書いてはやめしてます；´Д｀) <br/>
+              今回もどこまで続くかわかったものではありませんが、よろしくお願いします。
+            </div>
+          </div>
+          <!-- カード 裏 -->
+          <div class="FlipCardBack">
+            裏面 まだできてません；´Д｀) SNSへのリンクを貼る予定です
+            <div class="ProfBackFace">&#160;</div>
+            <label for="FlipToggle" class="FakeBtn1" title="表面に戻る">&#160;</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </foreignObject>
+</svg>
